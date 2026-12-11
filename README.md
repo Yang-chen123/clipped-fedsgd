@@ -21,3 +21,14 @@ The two simulation scripts generate their results under numerical_revision_asymm
 | 4–6 | Regularized least-squares objective | least_squares_half_init_ |
 
 Within each experiment, the files ending in moment_orders, baselines, and communication_and_sensitivity follow the order in the paper. The shared implementation is in reimplementation/experiment.py and student_t_noise.py.
+
+## Client-count and dimension sensitivity (Figure 7)
+
+Section 5.3 uses the trigonometric objective with Student-t noise. The client-count experiment compares 12, 24, and 48 clients at a fixed dimension of 10 under two budgets: 500 communication rounds and 60,000 stochastic gradient queries. The dimension experiment compares dimensions 10, 20, and 40 with 12 clients and divides the residuals by their initial values. Each setting uses 100 runs.
+
+After installing the dependencies above, run the following commands from the repository root:
+
+    python numerical_revision_asymmetric/run_client_count.py
+    python numerical_revision_asymmetric/run_dimension.py --output-dir figures
+
+The second script reuses the 12-client, 10-dimensional runs from the first. The scripts write the summary tables (`summary.csv` and `dimension_summary.csv`), residual trajectories (`residuals.npz` and `dimension_residuals.npz`), and settings and seeds under `numerical_revision_asymmetric/outputs/scale_comparison/`. Figure 7 is written to `figures/client_count_and_dimension.pdf` and `figures/client_count_and_dimension.png`.
